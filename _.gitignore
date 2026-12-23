@@ -1,0 +1,16 @@
+# Секреты
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Загруженные файлы и история пользователей
+uploads/
+history.json
+
+# Системные
+.DS_Store
+Thumbs.db
