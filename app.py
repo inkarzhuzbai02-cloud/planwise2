@@ -171,6 +171,16 @@ def show_result(last):
     st.subheader(f"Результат: {entry['file']}")
     st.write(result.get("summary", ""))
 
+    total = entry["total"]
+    percent = round(entry["ok"] / total * 100) if total else 0
+    st.markdown(f"**Соответствие нормам: {percent}%**")
+    st.progress(percent / 100)
+
+    if entry["bad"] == 0:
+        st.success("Критичных нарушений безопасности не найдено.")
+    else:
+        st.error(f"Найдено нарушений: {entry['bad']}. Исправьте их до согласования.")
+
     c1, c2, c3 = st.columns(3)
     c1.metric("Соответствует", entry["ok"])
     c2.metric("Не соответствует", entry["bad"])
@@ -186,7 +196,17 @@ def show_result(last):
             "Норма": c.get("norm", ""),
             "Комментарий": c.get("comment", ""),
         })
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(
+        pd.DataFrame(rows),
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            "Параметр": st.column_config.TextColumn(width="medium"),
+            "Статус": st.column_config.TextColumn(width="medium"),
+            "Норма": st.column_config.TextColumn(width="small"),
+            "Комментарий": st.column_config.TextColumn(width="large"),
+        },
+    )
     st.caption("Это предварительная проверка. Окончательное решение принимает эксперт. "
                "Нормы сверяйте на adilet.zan.kz.")
 
