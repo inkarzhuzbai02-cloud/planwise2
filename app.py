@@ -69,8 +69,38 @@ BUDGET_ITEMS = [
     ("Окна и двери", 60000),
     ("Отделка", 40000),
     ("Инженерные сети", 50000),
+] 
+
+NEWS
+NEWS = [
+    {"date": "18.09.2026",
+     "title": "Макет против нейросетей: почему архитекторы не отказываются от физических моделей",
+     "url": "https://www.architime.ru/s/mockup_vs_ai.htm"},
+    {"date": "06.08.2026",
+     "title": "Завершилась реставрация Дома Мельникова в Москве",
+     "url": "https://www.architime.ru/news/melnikov/lsr.htm"},
+    {"date": "06.07.2026",
+     "title": "В Алматы открылся бутик Messa House, напоминающий традиционную казахскую юрту",
+     "url": "https://www.architime.ru/news/up2date_architects/messa_house.htm"},
+    {"date": "04.06.2026",
+     "title": "Зарплаты архитекторов в России поднялись на 10%",
+     "url": "https://www.architime.ru/activity/2026/stat_hh.htm"},
+    {"date": "02.06.2026",
+     "title": "4-этажный многоквартирный дом с каркасом из LVL-бруса",
+     "url": "https://www.architime.ru/s/lvl_interview_26.htm"},
 ]
 
+
+def show_news():
+    st.subheader("Новости отрасли")
+    st.caption("Источник: архитайм.ру (ARCHITIME.RU). Заголовки и даты с сайта.")
+    for n in NEWS:
+        st.markdown(
+            f"**{n['title']}**  \n"
+            f"{n['date']} · архитайм.ру  \n"
+            f"[Открыть статью]({n['url']})"
+        )
+        st.markdown("---")
 
 def init_state():
     st.session_state.setdefault("chat", [])
